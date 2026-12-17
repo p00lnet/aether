@@ -1,0 +1,478 @@
+{
+  "project": "aether",
+  "version": "1.0.0",
+  "models": [
+    {
+      "id": "qwen4-35b-a3b",
+      "name": "qwen4-35b-a3b (6-bit + vision + fast multi-token drafting)",
+      "min_ram_tier": "64gb",
+      "recommended_for_tier": "64gb",
+      "hf_repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "approx_download_gib": 50.5,
+      "include_patterns": [
+        "*UD-Q6_K_XL*.gguf",
+        "UD-Q6_K_XL/*.gguf",
+        "*mmproj*F16*.gguf"
+      ],
+      "entry_glob": "**/*UD-Q6_K_XL*00001-of-*.gguf|**/*UD-Q6_K_XL*.gguf",
+      "mmproj_glob": "**/*mmproj*.gguf",
+      "draft_glob": "",
+      "builtin_mtp": true,
+      "mtp_draft_max": 2,
+      "split_mode": "layer",
+      "auto_fit_vram": false,
+      "override_tensors": ["per_layer_token_embd=CPU"],
+      "extra_flags": ["--jinja", "--reasoning", "on"],
+      "summary": "best daily all-rounder for 64 gb ram. fast replies (60-91 tok/s), reads images, and fits up to 1 million tokens.",
+      "presets": {
+        "default": {
+          "label": "default context (262k tokens)",
+          "ctx": 262144,
+          "kv_k": "q8_0",
+          "kv_v": "q8_0",
+          "tensor_split": "0.52,0.48",
+          "n_parallel": 1,
+          "kvu": false
+        },
+        "500k": {
+          "label": "extended 500k context (524,288 tokens)",
+          "ctx": 524288,
+          "kv_k": "q8_0",
+          "kv_v": "q4_0",
+          "tensor_split": "0.52,0.48",
+          "n_parallel": 2,
+          "kvu": true
+        },
+        "1m": {
+          "label": "ultra 1m context (1,048,576 tokens)",
+          "ctx": 1048576,
+          "kv_k": "q8_0",
+          "kv_v": "q4_0",
+          "tensor_split": "0.55,0.45",
+          "n_parallel": 2,
+          "kvu": true
+        }
+      }
+    },
+    {
+      "id": "gemma-4-31b-it",
+      "name": "gemma-4-31b-it (dense 31b 6-bit + vision + fast drafting)",
+      "min_ram_tier": "64gb",
+      "recommended_for_tier": "64gb",
+      "hf_repo": "unsloth/gemma-4-31B-it-GGUF",
+      "approx_download_gib": 29.0,
+      "include_patterns": [
+        "*UD-Q6_K_XL*.gguf",
+        "*mmproj*F16*.gguf",
+        "*mtp*.gguf"
+      ],
+      "entry_glob": "**/*31B*UD-Q6_K_XL*.gguf",
+      "mmproj_glob": "**/*mmproj*.gguf",
+      "draft_glob": "**/*mtp*.gguf",
+      "builtin_mtp": false,
+      "mtp_draft_max": 2,
+      "split_mode": "tensor",
+      "auto_fit_vram": false,
+      "override_tensors": [],
+      "extra_flags": ["--jinja"],
+      "summary": "dense 31b reasoning and vision model. pools both v100 cards together over pcie p2p for 3x faster replies (~65 tok/s).",
+      "presets": {
+        "default": {
+          "label": "default context (262k tokens)",
+          "ctx": 262144,
+          "kv_k": "q8_0",
+          "kv_v": "q8_0",
+          "split_mode": "tensor",
+          "enable_mtp": true,
+          "tensor_split": "0.50,0.50",
+          "n_parallel": 1,
+          "kvu": false
+        },
+        "500k": {
+          "label": "extended 500k context (524,288 tokens)",
+          "ctx": 524288,
+          "kv_k": "q8_0",
+          "kv_v": "q4_0",
+          "split_mode": "tensor",
+          "enable_mtp": false,
+          "tensor_split": "0.50,0.50",
+          "n_parallel": 1,
+          "kvu": true
+        },
+        "1m": {
+          "label": "ultra 1m context (1,048,576 tokens)",
+          "ctx": 1048576,
+          "kv_k": "q4_0",
+          "kv_v": "q4_0",
+          "split_mode": "layer",
+          "auto_fit_vram": true,
+          "enable_mtp": false,
+          "tensor_split": "0.52,0.48",
+          "n_parallel": 1,
+          "kvu": true
+        }
+      }
+    },
+    {
+      "id": "qwen3-coder-next",
+      "name": "qwen3-coder-next 80b-a3b (4-bit coding specialist)",
+      "min_ram_tier": "64gb",
+      "recommended_for_tier": "64gb",
+      "hf_repo": "unsloth/Qwen3-Coder-Next-GGUF",
+      "approx_download_gib": 46.5,
+      "include_patterns": [
+        "*UD-Q4_K_XL*.gguf",
+        "UD-Q4_K_XL/*.gguf"
+      ],
+      "entry_glob": "**/*UD-Q4_K_XL*00001-of-*.gguf|**/*UD-Q4_K_XL*.gguf",
+      "mmproj_glob": "",
+      "draft_glob": "",
+      "builtin_mtp": false,
+      "mtp_draft_max": 0,
+      "split_mode": "layer",
+      "auto_fit_vram": false,
+      "override_tensors": [],
+      "extra_flags": ["--jinja"],
+      "summary": "80b coding and tool-use specialist that fits 100% inside 64 gb gpu memory, even at 1 million tokens.",
+      "presets": {
+        "default": {
+          "label": "default context (262k tokens)",
+          "ctx": 262144,
+          "kv_k": "q8_0",
+          "kv_v": "q8_0",
+          "tensor_split": "0.51,0.49",
+          "n_parallel": 1,
+          "kvu": false
+        },
+        "500k": {
+          "label": "extended 500k context (524,288 tokens)",
+          "ctx": 524288,
+          "kv_k": "q8_0",
+          "kv_v": "q4_0",
+          "tensor_split": "0.52,0.48",
+          "n_parallel": 1,
+          "kvu": true
+        },
+        "1m": {
+          "label": "ultra 1m context (1,048,576 tokens)",
+          "ctx": 1048576,
+          "kv_k": "q4_0",
+          "kv_v": "q4_0",
+          "tensor_split": "0.52,0.48",
+          "n_parallel": 1,
+          "kvu": true
+        }
+      }
+    },
+    {
+      "id": "llama-4-scout-109b",
+      "name": "llama-4-scout-17b-16e-instruct 109b (4-bit + vision)",
+      "min_ram_tier": "128gb",
+      "recommended_for_tier": "128gb",
+      "hf_repo": "unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF",
+      "approx_download_gib": 63.5,
+      "include_patterns": [
+        "*Q4_K_M*.gguf",
+        "Q4_K_M/*.gguf",
+        "*mmproj*F16*.gguf",
+        "*mmproj*f16*.gguf"
+      ],
+      "entry_glob": "**/*Q4_K_M*00001-of-*.gguf|**/*Q4_K_M*.gguf",
+      "mmproj_glob": "**/*mmproj*.gguf",
+      "draft_glob": "",
+      "builtin_mtp": false,
+      "mtp_draft_max": 0,
+      "split_mode": "layer",
+      "auto_fit_vram": true,
+      "override_tensors": [],
+      "extra_flags": ["--jinja"],
+      "summary": "109b 16-expert multimodal model for 128 gb ram setups. packs 99% of both v100s and streams overflow from hugepage ram.",
+      "presets": {
+        "default": {
+          "label": "default context (262k tokens)",
+          "ctx": 262144,
+          "kv_k": "q8_0",
+          "kv_v": "q4_0",
+          "tensor_split": "0.51,0.49",
+          "n_parallel": 1,
+          "kvu": true
+        },
+        "500k": {
+          "label": "extended 500k context (524,288 tokens)",
+          "ctx": 524288,
+          "kv_k": "q8_0",
+          "kv_v": "q4_0",
+          "tensor_split": "0.51,0.49",
+          "n_parallel": 1,
+          "kvu": true
+        },
+        "1m": {
+          "label": "ultra 1m context (1,048,576 tokens)",
+          "ctx": 1048576,
+          "kv_k": "q4_0",
+          "kv_v": "q4_0",
+          "tensor_split": "0.51,0.49",
+          "n_parallel": 1,
+          "kvu": true
+        }
+      }
+    },
+    {
+      "id": "qwen3.5-122b-a10b",
+      "name": "qwen3.5-122b-a10b (4-bit + vision)",
+      "min_ram_tier": "128gb",
+      "recommended_for_tier": "128gb",
+      "hf_repo": "unsloth/Qwen3.5-122B-A10B-GGUF",
+      "approx_download_gib": 73.5,
+      "include_patterns": [
+        "*UD-Q4_K_XL*.gguf",
+        "UD-Q4_K_XL/*.gguf",
+        "*mmproj*F16*.gguf"
+      ],
+      "entry_glob": "**/*UD-Q4_K_XL*00001-of-*.gguf|**/*UD-Q4_K_XL*.gguf",
+      "mmproj_glob": "**/*mmproj*.gguf",
+      "draft_glob": "",
+      "builtin_mtp": false,
+      "mtp_draft_max": 0,
+      "split_mode": "layer",
+      "auto_fit_vram": true,
+      "override_tensors": [],
+      "extra_flags": ["--jinja"],
+      "summary": "122b multimodal heavy hitter for 128 gb ram setups. delivers ~21-26 tok/s replies with 2x faster file reading.",
+      "presets": {
+        "default": {
+          "label": "default context (262k tokens)",
+          "ctx": 262144,
+          "kv_k": "q8_0",
+          "kv_v": "q4_0",
+          "tensor_split": "0.51,0.49",
+          "n_parallel": 1,
+          "kvu": true
+        },
+        "500k": {
+          "label": "extended 500k context (524,288 tokens)",
+          "ctx": 524288,
+          "kv_k": "q8_0",
+          "kv_v": "q4_0",
+          "tensor_split": "0.51,0.49",
+          "n_parallel": 1,
+          "kvu": true
+        },
+        "1m": {
+          "label": "ultra 1m context (1,048,576 tokens)",
+          "ctx": 1048576,
+          "kv_k": "q4_0",
+          "kv_v": "q4_0",
+          "tensor_split": "0.51,0.49",
+          "n_parallel": 1,
+          "kvu": true
+        }
+      }
+    },
+    {
+      "id": "gpt-oss-120b",
+      "name": "gpt-oss-120b (mxfp4 reasoning & tool-use model)",
+      "min_ram_tier": "128gb",
+      "recommended_for_tier": "128gb",
+      "hf_repo": "ggml-org/gpt-oss-120b-GGUF",
+      "approx_download_gib": 63.0,
+      "include_patterns": [
+        "*.gguf"
+      ],
+      "entry_glob": "**/*00001-of-*.gguf|**/*.gguf",
+      "mmproj_glob": "",
+      "draft_glob": "",
+      "builtin_mtp": false,
+      "mtp_draft_max": 0,
+      "split_mode": "layer",
+      "auto_fit_vram": true,
+      "override_tensors": [],
+      "extra_flags": ["--jinja"],
+      "summary": "117b total / 5.1b active reasoning model. light active footprint gives quick replies on 128 gb ram machines.",
+      "presets": {
+        "default": {
+          "label": "default context (131k tokens)",
+          "ctx": 131072,
+          "kv_k": "q8_0",
+          "kv_v": "q8_0",
+          "tensor_split": "0.51,0.49",
+          "n_parallel": 1,
+          "kvu": false
+        },
+        "500k": {
+          "label": "extended 500k context (524,288 tokens)",
+          "ctx": 524288,
+          "kv_k": "q8_0",
+          "kv_v": "q4_0",
+          "tensor_split": "0.51,0.49",
+          "n_parallel": 1,
+          "kvu": true
+        },
+        "1m": {
+          "label": "ultra 1m context (1,048,576 tokens)",
+          "ctx": 1048576,
+          "kv_k": "q4_0",
+          "kv_v": "q4_0",
+          "tensor_split": "0.51,0.49",
+          "n_parallel": 1,
+          "kvu": true
+        }
+      }
+    },
+    {
+      "id": "deepseek-v4-flash",
+      "name": "deepseek-v4-flash (4-bit mla sparse-attention model)",
+      "min_ram_tier": "256gb",
+      "recommended_for_tier": "256gb",
+      "hf_repo": "unsloth/DeepSeek-V4-Flash-GGUF",
+      "approx_download_gib": 145.0,
+      "include_patterns": [
+        "*UD-Q4_K_XL*.gguf",
+        "UD-Q4_K_XL/*.gguf"
+      ],
+      "entry_glob": "**/*UD-Q4_K_XL*00001-of-*.gguf|**/*UD-Q4_K_XL*.gguf",
+      "mmproj_glob": "",
+      "draft_glob": "",
+      "builtin_mtp": false,
+      "mtp_draft_max": 0,
+      "split_mode": "layer",
+      "auto_fit_vram": true,
+      "override_tensors": [],
+      "extra_flags": ["--jinja"],
+      "summary": "large frontier coding and reasoning model for 256 gb ram hosts. compressed latent memory keeps 500k-1m context small in gpu memory.",
+      "presets": {
+        "default": {
+          "label": "default context (163k tokens)",
+          "ctx": 163840,
+          "kv_k": "q8_0",
+          "kv_v": "q8_0",
+          "tensor_split": "0.51,0.49",
+          "n_parallel": 1,
+          "kvu": true
+        },
+        "500k": {
+          "label": "extended 500k context (524,288 tokens)",
+          "ctx": 524288,
+          "kv_k": "q8_0",
+          "kv_v": "q8_0",
+          "tensor_split": "0.51,0.49",
+          "n_parallel": 1,
+          "kvu": true
+        },
+        "1m": {
+          "label": "ultra 1m context (1,048,576 tokens)",
+          "ctx": 1048576,
+          "kv_k": "q4_0",
+          "kv_v": "q4_0",
+          "tensor_split": "0.51,0.49",
+          "n_parallel": 1,
+          "kvu": true
+        }
+      }
+    },
+    {
+      "id": "glm-5.3-flash",
+      "name": "glm-5.3-flash 320b-a18b (4-bit + vision)",
+      "min_ram_tier": "256gb",
+      "recommended_for_tier": "256gb",
+      "hf_repo": "unsloth/GLM-5.3-Flash-GGUF",
+      "approx_download_gib": 188.0,
+      "include_patterns": [
+        "*UD-Q4_K_XL*.gguf",
+        "UD-Q4_K_XL/*.gguf",
+        "*mmproj*F16*.gguf"
+      ],
+      "entry_glob": "**/*UD-Q4_K_XL*00001-of-*.gguf|**/*UD-Q4_K_XL*.gguf",
+      "mmproj_glob": "**/*mmproj*.gguf",
+      "draft_glob": "",
+      "builtin_mtp": false,
+      "mtp_draft_max": 0,
+      "split_mode": "layer",
+      "auto_fit_vram": true,
+      "override_tensors": [],
+      "extra_flags": ["--jinja"],
+      "summary": "320b total / 18b active multimodal model for 256 gb ram hosts.",
+      "presets": {
+        "default": {
+          "label": "default context (202k tokens)",
+          "ctx": 202752,
+          "kv_k": "q8_0",
+          "kv_v": "q4_0",
+          "tensor_split": "0.51,0.49",
+          "n_parallel": 1,
+          "kvu": true
+        },
+        "500k": {
+          "label": "extended 500k context (524,288 tokens)",
+          "ctx": 524288,
+          "kv_k": "q8_0",
+          "kv_v": "q4_0",
+          "tensor_split": "0.51,0.49",
+          "n_parallel": 1,
+          "kvu": true
+        },
+        "1m": {
+          "label": "ultra 1m context (1,048,576 tokens)",
+          "ctx": 1048576,
+          "kv_k": "q4_0",
+          "kv_v": "q4_0",
+          "tensor_split": "0.51,0.49",
+          "n_parallel": 1,
+          "kvu": true
+        }
+      }
+    },
+    {
+      "id": "qwen3.5-397b-a17b",
+      "name": "qwen3.5-397b-a17b (iq4_xs + vision)",
+      "min_ram_tier": "256gb",
+      "recommended_for_tier": "256gb",
+      "hf_repo": "unsloth/Qwen3.5-397B-A17B-GGUF",
+      "approx_download_gib": 175.0,
+      "include_patterns": [
+        "*UD-IQ4_XS*.gguf",
+        "UD-IQ4_XS/*.gguf",
+        "*mmproj*F16*.gguf"
+      ],
+      "entry_glob": "**/*UD-IQ4_XS*00001-of-*.gguf|**/*UD-IQ4_XS*.gguf",
+      "mmproj_glob": "**/*mmproj*.gguf",
+      "draft_glob": "",
+      "builtin_mtp": false,
+      "mtp_draft_max": 0,
+      "split_mode": "layer",
+      "auto_fit_vram": true,
+      "override_tensors": [],
+      "extra_flags": ["--jinja"],
+      "summary": "397b total / 17b active vision-language giant for 256 gb ram workstations.",
+      "presets": {
+        "default": {
+          "label": "default context (262k tokens)",
+          "ctx": 262144,
+          "kv_k": "q8_0",
+          "kv_v": "q4_0",
+          "tensor_split": "0.51,0.49",
+          "n_parallel": 1,
+          "kvu": true
+        },
+        "500k": {
+          "label": "extended 500k context (524,288 tokens)",
+          "ctx": 524288,
+          "kv_k": "q8_0",
+          "kv_v": "q4_0",
+          "tensor_split": "0.51,0.49",
+          "n_parallel": 1,
+          "kvu": true
+        },
+        "1m": {
+          "label": "ultra 1m context (1,048,576 tokens)",
+          "ctx": 1048576,
+          "kv_k": "q4_0",
+          "kv_v": "q4_0",
+          "tensor_split": "0.51,0.49",
+          "n_parallel": 1,
+          "kvu": true
+        }
+      }
+    }
+  ]
+}

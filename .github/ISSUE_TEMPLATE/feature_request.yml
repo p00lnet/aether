@@ -1,0 +1,19 @@
+name: model or feature request
+description: request a new hugging face model preset or suggest an improvement to aether.
+title: "[request]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: request
+    attributes:
+      label: what would you like added or improved?
+      description: explain the model or feature and which ram tier (64gb, 128gb, or 256gb) it targets.
+    validations:
+      required: true
+  - type: input
+    id: hf_link
+    attributes:
+      label: hugging face gguf link (optional)
+      placeholder: https://huggingface.co/...
+    validations:
+      required: false

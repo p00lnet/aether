@@ -1,0 +1,35 @@
+name: bug or hardware issue
+description: report an installer failure, driver or pcie error, model crash, or hermes connection problem.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: what went wrong?
+      description: describe what happened and which step failed.
+      placeholder: during phase 4 or when starting qwen4-35b-a3b at 500k context...
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: ubuntu version, motherboard/cpu, and system ram
+      placeholder: ubuntu 24.04 lts, dual xeon / 128 gb ddr4
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: model and context window selected
+      placeholder: qwen4-35b-a3b @ 500k
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: output from nvidia-smi, aether status, or service logs
+      description: paste output from `nvidia-smi`, `aether status`, or `journalctl -u aether-llm -n 40`.
+      render: shell
+    validations:
+      required: false
