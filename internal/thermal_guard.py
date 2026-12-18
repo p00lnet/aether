@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-aether 1.0.0 - phase 3: passive v100 32gb die & hbm2 thermal power-brake guard
+aether 1.0.1 - phase 3: passive v100 32gb die & hbm2 thermal power-brake guard
 """
 from __future__ import annotations
 import json

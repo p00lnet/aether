@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# aether 1.0.0 - phase 4: build custom sm_70 volta engine and test pcie p2p
+# aether 1.0.1 - phase 4: build custom sm_70 volta engine and test pcie p2p
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

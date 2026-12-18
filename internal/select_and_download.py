@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-aether 1.0.0 - phase 5: model & context selector, hugging face downloader, and systemd setup
+aether 1.0.1 - phase 5: model & context selector, hugging face downloader, and systemd setup
 """
 from __future__ import annotations
 import argparse
@@ -127,7 +127,7 @@ def stage_runtime_files(root_dir: Path, install_prefix: Path) -> Path:
     if src_cat.exists() and src_cat.resolve() != (share_dir / "catalog" / "models.json").resolve():
         shutil.copy2(src_cat, share_dir / "catalog" / "models.json")
 
-    for name in ("select_and_download.py", "wire_hermes.py", "thermal_guard.py", "scan_hardware.py"):
+    for name in ("banner.py", "select_and_download.py", "wire_hermes.py", "thermal_guard.py", "scan_hardware.py"):
         src_f = root_dir / "internal" / name
         dst_f = share_dir / "internal" / name
         if src_f.exists() and src_f.resolve() != dst_f.resolve():
@@ -224,7 +224,7 @@ def write_systemd_and_cli(
 
     active_state = {
         "project": "aether",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "active_model_id": active_model_id,
         "active_model_name": mcfg["name"],
         "active_preset": active_preset,
@@ -252,7 +252,7 @@ def write_systemd_and_cli(
     launcher.chmod(0o755)
 
     unit_txt = f"""[Unit]
-Description=aether 1.0.0 local model server ({mcfg['id']} @ {pcfg['label']})
+Description=aether 1.0.1 local model server ({mcfg['id']} @ {pcfg['label']})
 After=network.target nvidia-persistenced.service aether-tune.service
 Wants=aether-tune.service
 
@@ -281,7 +281,7 @@ CMD="${{1:-status}}"
 shift || true
 case "$CMD" in
   version|--version|-v)
-    echo "aether 1.0.0"
+    echo "aether 1.0.1"
     ;;
   status)
     cat /var/lib/aether/active_llm.json
@@ -342,7 +342,7 @@ esac
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="aether 1.0.0 model selector and hugging face downloader")
+    ap = argparse.ArgumentParser(description="aether 1.0.1 model selector and hugging face downloader")
     ap.add_argument("--scan-json", default="/var/lib/aether/hardware_scan.json")
     ap.add_argument("--models-root", default=os.environ.get("AETHER_MODELS_DIR", "/opt/aether/models"))
     ap.add_argument("--install-prefix", default=os.environ.get("AETHER_PREFIX", "/opt/aether"))

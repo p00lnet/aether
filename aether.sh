@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# aether 1.0.0 - interactive installer for dual nvidia v100 32gb setups
+# aether 1.0.1 - interactive installer for dual nvidia v100 32gb setups
 #
 # usage:
 #   sudo ./aether.sh
@@ -11,7 +11,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-VERSION="$(tr -d '[:space:]' < "${ROOT_DIR}/version" 2>/dev/null || echo "1.0.0")"
+VERSION="$(tr -d '[:space:]' < "${ROOT_DIR}/version" 2>/dev/null || echo "1.0.1")"
 STATE_DIR="/var/lib/aether"
 INSTALL_PREFIX="${AETHER_PREFIX:-/opt/aether}"
 MODELS_DIR="${AETHER_MODELS_DIR:-${INSTALL_PREFIX}/models}"
@@ -99,12 +99,18 @@ if [ -f "${STATE_DIR}/resume_stage2" ]; then
   RESUME=1
 fi
 
-cat <<EOF
+BANNER_ARGS=("${VERSION}")
+[ "$NON_INTERACTIVE" -eq 1 ] && BANNER_ARGS+=(--non-interactive)
+if command -v python3 >/dev/null 2>&1 && [ -f "${ROOT_DIR}/internal/banner.py" ]; then
+  python3 "${ROOT_DIR}/internal/banner.py" "${BANNER_ARGS[@]}"
+else
+  cat <<EOF
 ==========================================================================
   aether ${VERSION}
   turn two nvidia v100 32gb cards into a fast, long-context local ai setup
 ==========================================================================
 EOF
+fi
 
 echo "--> [phase 1/6] scanning your cpu, ram, and v100 graphics cards..."
 python3 "${ROOT_DIR}/internal/scan_hardware.py" --json-out "${STATE_DIR}/hardware_scan.json"

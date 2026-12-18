@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-aether 1.0.0 - phase 1: system hardware and pcie topology scanner
+aether 1.0.1 - phase 1: system hardware and pcie topology scanner
 """
 from __future__ import annotations
 import argparse
@@ -251,7 +251,7 @@ def print_pretty_summary(report: dict) -> None:
     plat = report["platform"]
 
     print("\n" + "-" * 74)
-    print("  aether 1.0.0 - system hardware check")
+    print("  aether 1.0.1 - system hardware check")
     print("-" * 74)
     print(f"  os & kernel   : {plat['os_pretty']} ({plat['kernel_release']})")
     print(f"  processor     : {cpu['cpu_model']} ({cpu['physical_cores']} physical cores / {cpu['logical_threads']} threads)")
@@ -281,7 +281,7 @@ def print_pretty_summary(report: dict) -> None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="aether 1.0.0 hardware scanner")
+    ap = argparse.ArgumentParser(description="aether 1.0.1 hardware scanner")
     ap.add_argument("--json-out", help="write json scan report to path")
     ap.add_argument("--quiet", action="store_true", help="hide summary output")
     args = ap.parse_args()

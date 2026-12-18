@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# aether 1.0.0 - phase 2: drivers, cuda 12.8 pin, pcie p2p unlock, and host tuning
+# aether 1.0.1 - phase 2: drivers, cuda 12.8 pin, pcie p2p unlock, and host tuning
 set -euo pipefail
 
 STATE_DIR="/var/lib/aether"
@@ -242,7 +242,7 @@ chmod +x /usr/local/sbin/aether-host-tune
 
 cat >/etc/systemd/system/aether-tune.service <<'EOF'
 [Unit]
-Description=aether 1.0.0 host and v100 gpu clock/hugepage optimizer
+Description=aether 1.0.1 host and v100 gpu clock/hugepage optimizer
 After=multi-user.target nvidia-persistenced.service
 Wants=nvidia-persistenced.service
 

@@ -1,4 +1,4 @@
-# aether 1.0.0
+# aether 1.0.1
 
 `aether` is a single interactive setup script built to run alongside `hermes`, configuring two nvidia v100 32gb graphics cards to serve modern open ai models fast with up to 1 million tokens of conversation memory. it works equally well on a brand-new ubuntu machine (where it installs `hermes` for you) or as a safe, non-destructive drop-in alongside a `hermes` system already running on your machine.
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-aether 1.0.0 - phase 6: connect fresh or existing hermes install and run a live check
+aether 1.0.1 - phase 6: connect fresh or existing hermes install and run a live check
 """
 from __future__ import annotations
 import argparse
@@ -439,7 +439,7 @@ def run_smoke_test(base_url: str, model_id: str, timeout_boot: int = 240) -> Non
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="aether 1.0.0 hermes connector and live check")
+    ap = argparse.ArgumentParser(description="aether 1.0.1 hermes connector and live check")
     ap.add_argument("--active-json", default="/var/lib/aether/active_llm.json")
     ap.add_argument("--install-prefix", default=os.environ.get("AETHER_PREFIX", "/opt/aether"))
     ap.add_argument("--user", default=os.environ.get("SUDO_USER") or "root")
