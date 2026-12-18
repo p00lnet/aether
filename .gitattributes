@@ -9,3 +9,6 @@
 *.yml text eol=lf
 version text eol=lf
 license text eol=lf
+*.gif binary
+*.png binary
+*.jpg binary

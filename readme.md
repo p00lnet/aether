@@ -4,6 +4,8 @@
 
 you run one command on ubuntu, answer a few simple prompts, and `aether` handles drivers, system tuning, compiling a custom v100 engine, downloading models from hugging face, and connecting your local v100 server directly to `hermes`.
 
+![aether dual v100 local ai server](assets/aether_v100_exp3_vram_ascii_rot.gif)
+
 ---
 
 ## what you need before running `aether`
